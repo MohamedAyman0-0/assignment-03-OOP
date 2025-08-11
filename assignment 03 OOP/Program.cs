@@ -60,8 +60,42 @@
 
 
 //#endregion
-#region .Develop a Class to represent the Hiring Date Data:Consisting of fields to hold the day, month and Years.
+//#region .Develop a Class to represent the Hiring Date Data:Consisting of fields to hold the day, month and Years.
 
+
+//public class HiringDate
+//{
+//    public int Day { get; set; }
+//    public int Month { get; set; }
+//    public int Year { get; set; }
+
+//    public HiringDate(int day, int month, int year)
+//    {
+//        if (year < 1900 || year > DateTime.Now.Year)
+//            throw new ArgumentOutOfRangeException(nameof(year), "Year is out of valid range.");
+
+//        if (month < 1 || month > 12)
+//            throw new ArgumentOutOfRangeException(nameof(month), "Month must be between 1 and 12.");
+
+//        int maxDay = DateTime.DaysInMonth(year, month);
+//        if (day < 1 || day > maxDay)
+//            throw new ArgumentOutOfRangeException(nameof(day), $"Day must be between 1 and {maxDay} for month {month}.");
+
+//        Day = day;
+//        Month = month;
+//        Year = year;
+//    }
+
+//    public DateTime ToDateTime() => new DateTime(Year, Month, Day);
+
+//    public override string ToString() => $"{Day:D2}/{Month:D2}/{Year}";
+//}
+
+//#endregion
+#region 3 Create an array of Employees
+
+
+public enum SecurityLevel { Guest, Developer, Secretary, DBA, FullAccess }
 
 public class HiringDate
 {
@@ -91,8 +125,55 @@ public class HiringDate
     public override string ToString() => $"{Day:D2}/{Month:D2}/{Year}";
 }
 
-#endregion
-#region
+public class Employee
+{
+    public int ID { get; set; }
+
+    private string name;
+    public string Name
+    {
+        get => name;
+        set => name = string.IsNullOrWhiteSpace(value) ? throw new ArgumentException("Name cannot be empty.") : value;
+    }
+
+    private char gender;
+    public char Gender
+    {
+        get => gender;
+        set
+        {
+            if (value != 'M' && value != 'F')
+                throw new ArgumentException("Gender must be 'M' or 'F'.");
+            gender = value;
+        }
+    }
+
+    public SecurityLevel Security { get; set; }
+
+    private decimal salary;
+    public decimal Salary
+    {
+        get => salary;
+        set
+        {
+            if (value < 0)
+                throw new ArgumentException("Salary cannot be negative.");
+            salary = value;
+        }
+    }
+
+    public HiringDate HireDate { get; set; }
+
+    public Employee(int id, string name, char gender, SecurityLevel security, decimal salary, HiringDate hireDate)
+    {
+        ID = id;
+        Name = name;
+        Gender = gender;
+        Security = security;
+        Salary = salary;
+
+    }
+}
 
 #endregion
 #region
