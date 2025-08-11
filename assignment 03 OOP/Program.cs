@@ -176,15 +176,49 @@
 //}
 
 //#endregion
-#region 4: Sorting by Hire Date & Boxing/Unboxing Insight
+//#region 4: Sorting by Hire Date & Boxing/Unboxing Insight
 
 
 
 
 
-Array.Sort(employees, (e1, e2) => e1.HireDate.ToDateTime().CompareTo(e2.HireDate.ToDateTime()));
+//Array.Sort(employees, (e1, e2) => e1.HireDate.ToDateTime().CompareTo(e2.HireDate.ToDateTime()));
 
-#endregion
-#region
+//#endregion
+#region 5. Library Management System—Inheritance
+public class Book
+{
+    public string Title { get; set; }
+    public string Author { get; set; }
+    public string ISBN { get; set; }
+    public Book(string title, string author, string isbn)
+    {
+        Title = title; Author = author; ISBN = isbn;
+    }
+    public override string ToString() => $"{Title} by {Author}, ISBN: {ISBN}";
+}
 
+public class EBook : Book
+{
+    public double FileSizeMB { get; set; }
+    public EBook(string title, string author, string isbn, double fileSizeMB)
+        : base(title, author, isbn)
+    {
+        FileSizeMB = fileSizeMB;
+    }
+    public override string ToString() =>
+        base.ToString() + $", File Size: {FileSizeMB} MB";
+}
+
+public class PrintedBook : Book
+{
+    public int PageCount { get; set; }
+    public PrintedBook(string title, string author, string isbn, int pages)
+        : base(title, author, isbn)
+    {
+        PageCount = pages;
+    }
+    public override string ToString() =>
+        base.ToString() + $", Pages: {PageCount}";
+}
 #endregion
